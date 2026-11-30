@@ -109,8 +109,13 @@ challenge that points to the MCP protected resource metadata.
 
 ## Deployment
 
-Production infrastructure is defined in `terraform/`. The production app domain
-is configured through `app_domain`, and the ECS task sets:
+The app runs on the school server. Pushing to `dev` builds the `:dev` image
+(`docker-publish.yml`) and the self-hosted runner redeploys it
+(`deploy-dev.yml`). A GitHub Release only builds a version-tagged image.
+
+The AWS ECS deployment was decommissioned on 2026-11-30. `terraform/` is kept
+for reference only and is no longer applied by CI. When it was in use, the ECS
+task set:
 
 - `MCP_BASE_URL=https://${app_domain}`
 - `MCP_GOOGLE_REDIRECT_URI=https://${app_domain}/mcp/auth/callback`
